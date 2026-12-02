@@ -69,8 +69,11 @@ class Ecosystem:
                 prey = next(s for s in self.sheep if s["pos"] == target)
                 self.sheep.remove(prey)
                 occupied_sheep.remove(target)
+                old_pos = wolf["pos"]
+                occupied_wolves.discard(old_pos)
                 wolf["energy"] += self.wolf_gain
                 wolf["pos"] = target
+                occupied_wolves.add(target)
             else:
                 free = [p for p in self.neighbors(wolf["pos"])
                         if p not in occupied_wolves and p not in occupied_sheep]
